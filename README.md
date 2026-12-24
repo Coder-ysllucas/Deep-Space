@@ -1,6 +1,8 @@
-# Deep-Space
+# Deep Space (Pente-fino)
 
-Escaneie **pastas inteiras** no [VirusTotal](https://www.virustotal.com), pela linha de comando ou por uma interface web local, respeitando os limites da API gratuita (4 requisições/min, 500/dia).
+> Nem tudo que chega do espaço é amigo. Verifique antes de abrir.
+
+Escaneie **arquivos e pastas** no [VirusTotal](https://www.virustotal.com), pela linha de comando, por uma interface web local ou pela versão publicada na web, respeitando os limites da API gratuita (4 requisições/min, 500/dia).
 
 <!-- Adicione prints em docs/ e descomente:
 ![Interface](docs/interface.png)
@@ -24,10 +26,10 @@ Escaneie **pastas inteiras** no [VirusTotal](https://www.virustotal.com), pela l
 ```bash
 git clone https://github.com/SEU_USUARIO/pentefino && cd pentefino
 pip install -e .
-cp .env.example .env   # coloque sua chave de API no .env
+echo "VT_API_KEY=sua_chave" > .env
 ```
 
-Chave de API: <https://www.virustotal.com/gui/my-apikey>. No Windows, o `iniciar.bat` faz tudo isso e abre a interface com dois cliques.
+Chave de API: <https://www.virustotal.com/gui/my-apikey>. No Windows, o `iniciar.bat` cria o ambiente, instala e abre a interface com dois cliques. A chave pode ser cadastrada na aba **Chave de API**, que a testa e salva no `.env`.
 
 O `.env` e o banco `pentefino.db` ficam na pasta do projeto (ou em `%APPDATA%\pentefino` no `.exe`). Dá para mudar com a variável `PENTEFINO_HOME`.
 
@@ -37,9 +39,11 @@ O `.env` e o banco `pentefino.db` ficam na pasta do projeto (ou em `%APPDATA%\pe
 pentefino web
 ```
 
-Escolha a pasta (botão **Escolher pasta…**), marque os tipos de arquivo e as opções, e acompanhe o progresso. Clique em uma linha para ver as engines que detectaram, a ameaça sugerida e a assinatura. A cota do dia aparece no topo e o navegador avisa quando o escaneamento termina. A aba **URLs, domínios e IPs** consulta esses alvos.
+Escolha um arquivo ou uma pasta, marque os tipos de arquivo e as opções, e acompanhe o progresso. Clique em uma linha para ver as engines que detectaram, a ameaça sugerida e a assinatura. A cota do dia aparece no topo e o navegador avisa quando o escaneamento termina. A aba **URLs, domínios e IPs** consulta esses alvos.
 
-Roda **só na sua máquina** (127.0.0.1); a chave de API nunca vai para o navegador.
+A interface tem tema espacial, em português e inglês, com curiosidades sobre o universo. Arquivos acima de 650 MB são ignorados.
+
+Roda **só na sua máquina** (127.0.0.1).
 
 ### Menu do botão direito (Windows)
 
@@ -52,6 +56,19 @@ Depois é só clicar com o botão direito em qualquer pasta e escolher **Escanea
 ### Executável (.exe)
 
 Rode `build_exe.bat` para gerar `dist\pentefino.exe`, sem precisar do Python. Ao publicar uma tag (`git tag v0.2.0 && git push --tags`), o GitHub Actions gera o `.exe` e o anexa à Release automaticamente.
+
+## Versão web (Cloudflare Pages)
+
+Roda no navegador, sem instalar nada. Cada pessoa usa a própria chave, salva no navegador dela; a cada consulta, a chave passa pelo servidor do site (Cloudflare) até o VirusTotal, e o código não a armazena.
+
+Diferenças para a versão local: envio de arquivos até 32 MB, sem assinatura digital nem comparação com varreduras anteriores, a aba precisa ficar aberta e a cota é contada por navegador.
+
+Para publicar:
+
+```bash
+python web/build_web.py
+npx wrangler pages deploy web/dist --project-name deepspace
+```
 
 ## Linha de comando
 
@@ -83,6 +100,8 @@ Para confiar em outras editoras além das padrão, crie `trusted_publishers.txt`
 Poucas detecções (1 ou 2 entre ~70 engines) costumam ser falsos positivos. Uma assinatura válida não garante que o arquivo é seguro (certificados podem ser roubados), por isso `--skip-trusted` é opcional.
 
 ## Use no GitHub Actions
+
+Com o repositório privado, o uso a partir de outros repositórios depende de liberar o acesso nas configurações do Actions.
 
 Escaneie os artefatos de build e falhe o job se algo for malicioso:
 
