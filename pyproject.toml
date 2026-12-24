@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pentefino"
+version = "0.2.0"
+description = "Escaneie pastas inteiras no VirusTotal respeitando os limites da API gratuita"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["requests>=2.28", "rich>=13"]
+
+[project.scripts]
+pentefino = "pentefino.cli:main"
+
+[tool.setuptools]
+packages = ["pentefino"]

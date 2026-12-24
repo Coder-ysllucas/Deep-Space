@@ -1,0 +1,44 @@
+name: "Pente-fino scan"
+description: "Escaneia arquivos e artefatos de build no VirusTotal e falha se houver algo malicioso."
+inputs:
+  path:
+    description: "Pasta ou artefato a escanear"
+    default: "."
+  api-key:
+    description: "Chave de API do VirusTotal (use um secret)"
+    required: true
+  extensions:
+    description: "Extensões a escanear, separadas por espaço"
+    default: "exe dll msi zip"
+  threshold:
+    description: "Detecções mínimas para considerar malicioso"
+    default: "3"
+  fail-on-malicious:
+    description: "Falhar o job se houver arquivo malicioso"
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      run: pip install "$GITHUB_ACTION_PATH"
+    - shell: bash
+      env:
+        VT_API_KEY: ${{ inputs.api-key }}
+        PENTEFINO_HOME: ${{ runner.temp }}/pentefino
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_EXT: ${{ inputs.extensions }}
+        INPUT_THRESHOLD: ${{ inputs.threshold }}
+        INPUT_FAIL: ${{ inputs.fail-on-malicious }}
+      run: |
+        read -ra EXTS <<< "$INPUT_EXT"
+        ARGS=(scan "$INPUT_PATH" --threshold "$INPUT_THRESHOLD" -o pentefino-report.html --ext "${EXTS[@]}")
+        if [ "$INPUT_FAIL" = "true" ]; then ARGS+=(--fail-on-malicious); fi
+        pentefino "${ARGS[@]}"
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: pentefino-report
+        path: pentefino-report.html
