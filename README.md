@@ -129,4 +129,4 @@ pip install pytest && pytest
 
 ## Licença
 
-MIT. Edite o nome em `LICENSE`.
+MIT. By Lucas Amaral Sales
