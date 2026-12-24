@@ -1,4 +1,4 @@
-# Pente-fino
+# Deep-Space
 
 Escaneie **pastas inteiras** no [VirusTotal](https://www.virustotal.com), pela linha de comando ou por uma interface web local, respeitando os limites da API gratuita (4 requisições/min, 500/dia).
 
