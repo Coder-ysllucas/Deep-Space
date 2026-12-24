@@ -1,4 +1,4 @@
-# Deep Space (Pente-fino)
+# Deep Space
 
 > Nem tudo que chega do espaço é amigo. Verifique antes de abrir.
 
