@@ -4,10 +4,7 @@
 
 Escaneie **arquivos e pastas** no [VirusTotal](https://www.virustotal.com), pela linha de comando, por uma interface web local ou pela versão publicada na web, respeitando os limites da API gratuita (4 requisições/min, 500/dia).
 
-<!-- Adicione prints em docs/ e descomente:
-![Interface](docs/interface.png)
-![Relatório](docs/relatorio.png)
--->
+<img width="1910" height="905" alt="tela" src="https://github.com/user-attachments/assets/6b5eedaf-4608-464f-b415-02d77d9c7186" />
 
 ## O que ele faz
 
@@ -36,7 +33,7 @@ O `.env` e o banco `pentefino.db` ficam na pasta do projeto (ou em `%APPDATA%\pe
 ## Interface web
 
 ```bash
-pentefino web
+<img width="1919" height="909" alt="tela2" src="https://github.com/user-attachments/assets/9e2bf831-db45-4a54-bc0b-54b058de57ba" />
 ```
 
 Escolha um arquivo ou uma pasta, marque os tipos de arquivo e as opções, e acompanhe o progresso. Clique em uma linha para ver as engines que detectaram, a ameaça sugerida e a assinatura. A cota do dia aparece no topo e o navegador avisa quando o escaneamento termina. A aba **URLs, domínios e IPs** consulta esses alvos.
