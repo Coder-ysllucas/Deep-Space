@@ -32,9 +32,7 @@ O `.env` e o banco `pentefino.db` ficam na pasta do projeto (ou em `%APPDATA%\pe
 
 ## Interface web
 
-```bash
-<img width="1919" height="909" alt="tela2" src="https://github.com/user-attachments/assets/9e2bf831-db45-4a54-bc0b-54b058de57ba" />
-```
+<img width="1919" height="909" alt="tela2" src="https://github.com/user-attachments/assets/16d5b167-ae7d-441f-8daa-436117acca83" />
 
 Escolha um arquivo ou uma pasta, marque os tipos de arquivo e as opções, e acompanhe o progresso. Clique em uma linha para ver as engines que detectaram, a ameaça sugerida e a assinatura. A cota do dia aparece no topo e o navegador avisa quando o escaneamento termina. A aba **URLs, domínios e IPs** consulta esses alvos.
 
